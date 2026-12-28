@@ -609,6 +609,40 @@
       transform: scale(1.06);
     }
 
+
+    /* Botão flutuante de música */
+    .music-toggle {
+      position: fixed;
+      left: 22px;
+      bottom: 22px;
+      z-index: 99;
+      background-color: var(--bg-card);
+      color: var(--accent-vinho);
+      border: 1px solid var(--border-soft);
+      padding: 10px 16px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--sans);
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(41, 43, 40, 0.08);
+      transition: all 0.25s ease;
+    }
+
+    .music-toggle:hover {
+      border-color: var(--accent-vinho);
+      transform: translateY(-1px);
+    }
+
+    .music-toggle.playing {
+      background-color: var(--accent-vinho);
+      color: #FFFFFF;
+      border-color: var(--accent-vinho);
+    }
+
     /* Responsive */
     @media (max-width: 860px) {
       .hero-grid,
@@ -909,6 +943,17 @@
     </div>
   </footer>
 
+
+  <!-- Música ambiente (Play/Pause) -->
+  <audio id="bgMusic" loop preload="metadata">
+    <source src="musica.mp3" type="audio/mpeg" />
+  </audio>
+
+  <button id="musicBtn" class="music-toggle" type="button" aria-label="Tocar ou pausar música ambiente">
+    <span id="musicIcon">♪</span>
+    <span id="musicLabel">Som ambiente</span>
+  </button>
+
   <!-- Botão Flutuante WhatsApp -->
   <a href="https://wa.me/5581996460834?text=Ol%C3%A1%2C%20Kariny!%20Gostaria%20de%20informa%C3%A7%C3%B5es%20sobre%20a%20terapia%20on-line." target="_blank" rel="noopener" class="whatsapp-float" aria-label="Conversar no WhatsApp">
     <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -937,6 +982,25 @@
       const url = `https://wa.me/5581996460834?text=${encodeURIComponent(texto)}`;
       window.open(url, '_blank');
     });
+
+    const bgMusic = document.getElementById('bgMusic');
+    const musicBtn = document.getElementById('musicBtn');
+    const musicLabel = document.getElementById('musicLabel');
+    bgMusic.volume = 0.22; // Volume suave (22%)
+
+    musicBtn.addEventListener('click', () => {
+      if (bgMusic.paused) {
+        bgMusic.play().then(() => {
+          musicLabel.textContent = 'Pausar som';
+          musicBtn.classList.add('playing');
+        }).catch(() => {});
+      } else {
+        bgMusic.pause();
+        musicLabel.textContent = 'Som ambiente';
+        musicBtn.classList.remove('playing');
+      }
+    });
+
   </script>
 </body>
 </html>
