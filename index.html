@@ -776,7 +776,7 @@
         </div>
 
         <div class="about-visual">
-          <img src="logo-principal.png" alt="Logo principal Kariny Silva Psicóloga Clínica" class="logo-principal" />
+          <span class="logo-shine"><img src="logo-principal.png" alt="Logo principal Kariny Silva Psicóloga Clínica" class="logo-principal" /></span>
           <p>“Esse processo não é linear, mas é transformador. É como abrir uma porta para um universo interno repleto de possibilidades.”</p>
         </div>
       </div>
@@ -931,23 +931,7 @@
         </div>
       </div>
     
-          <details class="faq-item">
-            <summary>Atende adolescentes? Precisa de responsável?</summary>
-            <p>Sim, atendo adolescentes. O processo envolve a participação e o consentimento dos responsáveis, conforme as diretrizes éticas da profissão, sempre preservando o espaço de escuta do adolescente.</p>
-          </details>
-          <details class="faq-item">
-            <summary>Posso remarcar ou cancelar uma sessão?</summary>
-            <p>Pode. Imprevistos acontecem: basta avisar com antecedência pelo WhatsApp e combinamos um novo horário, respeitando as regras combinadas no início do acompanhamento.</p>
-          </details>
-          <details class="faq-item">
-            <summary>Você emite recibo para reembolso do plano de saúde?</summary>
-            <p>Sim, emito recibo do atendimento. A possibilidade e as regras de reembolso dependem do seu plano; vale confirmar diretamente com a operadora.</p>
-          </details>
-          <details class="faq-item">
-            <summary>O atendimento é sigiloso?</summary>
-            <p>Sim. O sigilo profissional é um pilar da psicoterapia, conforme o Código de Ética do Psicólogo, com as exceções previstas em lei para situações de risco.</p>
-          </details>
-</section>
+    </section>
   </main>
 
   <!-- Footer -->
@@ -1029,5 +1013,34 @@
       body{padding-bottom:84px}
     }
   </style>
+
+  <style>
+    .logo-shine{position:relative;display:block;overflow:hidden;border-radius:16px}
+    .logo-shine::after{content:"";position:absolute;inset:-20%;pointer-events:none;
+      background:linear-gradient(115deg,transparent 42%,rgba(255,244,220,.0) 46%,rgba(255,240,210,.55) 50%,rgba(255,244,220,0) 54%,transparent 58%);
+      transform:translateX(-130%);mix-blend-mode:soft-light;
+      animation:logoLight 7s ease-in-out infinite}
+    @keyframes logoLight{0%,55%{transform:translateX(-130%)}85%,100%{transform:translateX(130%)}}
+    @media (prefers-reduced-motion:reduce){.logo-shine::after{animation:none}}
+  </style>
 </body>
-</html>
+</html>          <details>
+            <summary>Atende adolescentes? Precisa de responsável?</summary>
+            <p>Sim, atendo adolescentes. O processo envolve a participação e o consentimento dos responsáveis, conforme as diretrizes éticas da profissão, sempre preservando o espaço de escuta do adolescente.</p>
+          </details>
+
+          <details>
+            <summary>Posso remarcar ou cancelar uma sessão?</summary>
+            <p>Pode. Imprevistos acontecem: basta avisar com antecedência pelo WhatsApp e combinamos um novo horário, respeitando as regras combinadas no início do acompanhamento.</p>
+          </details>
+
+          <details>
+            <summary>Você emite recibo para reembolso do plano de saúde?</summary>
+            <p>Sim, emito recibo do atendimento. A possibilidade e as regras de reembolso dependem do seu plano; vale confirmar diretamente com a operadora.</p>
+          </details>
+
+          <details>
+            <summary>O atendimento é sigiloso?</summary>
+            <p>Sim. O sigilo profissional é um pilar da psicoterapia, conforme o Código de Ética do Psicólogo, com as exceções previstas em lei para situações de risco.</p>
+          </details>
+
