@@ -91,7 +91,7 @@
     }
 
     .brand-logo-horiz {
-      height: 52px;
+      height: 60px;
       width: auto;
       object-fit: contain;
     }
@@ -592,6 +592,14 @@
       width: auto;
     }
 
+    .footer-aviso {
+      margin-top: 24px;
+      padding-top: 20px;
+      padding-right: 72px; /* espaço para o botão flutuante do WhatsApp */
+      border-top: 1px solid var(--border-soft);
+      font-size: 0.82rem;
+    }
+
     /* Floating WhatsApp Button */
     .whatsapp-float {
       position: fixed;
@@ -649,6 +657,12 @@
     }
 
     /* Responsive */
+    @media (max-width: 768px) {
+      .footer-aviso {
+        padding-right: 0;
+      }
+    }
+
     @media (max-width: 860px) {
       .hero-grid,
       .about-grid,
@@ -668,7 +682,7 @@
       }
 
       .brand-logo-horiz {
-        height: 44px;
+        height: 54px;
       }
 
       .nav-links {
@@ -704,7 +718,7 @@
   <header>
     <div class="container nav">
       <a href="#inicio" class="brand" aria-label="Kariny Silva - Início">
-        <img src="logo-horizontal.png" alt="Kariny Silva | Psicóloga Clínica — CRP-PE 02/26089" class="brand-logo-horiz" />
+        <img src="logo-horizontal.svg" alt="Kariny Silva | Psicóloga Clínica — CRP-PE 02/26089" class="brand-logo-horiz" />
       </a>
 
       <button class="menu-toggle" aria-label="Abrir menu" onclick="document.querySelector('.nav-links').classList.toggle('active')">
@@ -839,7 +853,7 @@
           <span class="section-label">Contato & Agendamento</span>
           <h2 class="section-title" style="margin-bottom: 16px;">Vamos dar o primeiro passo?</h2>
           <p>
-            Preencha o formulário ao lado com suas informações. Ao enviar, abrirei uma conversa já preenchida no meu WhatsApp para combinarmos seu horário e tirar qualquer dúvida.
+            Preencha o formulário com suas informações. Ao enviar, abrirei uma conversa já preenchida no meu WhatsApp para combinarmos seu horário e tirar qualquer dúvida.
           </p>
 
           <div class="info-item">
@@ -928,9 +942,28 @@
             <summary>Quais são os valores e a disponibilidade de horários?</summary>
             <p>Basta preencher o formulário acima ou clicar no botão do WhatsApp. Os valores são a combinar, conforme a frequência e o formato do acompanhamento. Pelo WhatsApp, informo os horários disponíveis e combinamos o que faz sentido para o seu momento.</p>
           </details>
+
+          <details>
+            <summary>Atende adolescentes? Precisa de responsável?</summary>
+            <p>Sim, atendo adolescentes. O processo envolve a participação e o consentimento dos responsáveis, conforme as diretrizes éticas da profissão, sempre preservando o espaço de escuta do adolescente.</p>
+          </details>
+
+          <details>
+            <summary>Posso remarcar ou cancelar uma sessão?</summary>
+            <p>Pode. Imprevistos acontecem: basta avisar com antecedência pelo WhatsApp e combinamos um novo horário, respeitando as regras combinadas no início do acompanhamento.</p>
+          </details>
+
+          <details>
+            <summary>Você emite recibo para reembolso do plano de saúde?</summary>
+            <p>Sim, emito recibo do atendimento. A possibilidade e as regras de reembolso dependem do seu plano; vale confirmar diretamente com a operadora.</p>
+          </details>
+
+          <details>
+            <summary>O atendimento é sigiloso?</summary>
+            <p>Sim. O sigilo profissional é um pilar da psicoterapia, conforme o Código de Ética do Psicólogo, com as exceções previstas em lei para situações de risco.</p>
+          </details>
         </div>
       </div>
-    
     </section>
   </main>
 
@@ -947,8 +980,10 @@
         Terapia Cognitivo-Comportamental (TCC) · Atendimento On-line · <a href="https://www.instagram.com/psi_kskariny/" target="_blank" rel="noopener" style="text-decoration: underline;">@psi_kskariny</a>
       </div>
     </div>
-  <p style="margin-top:14px;font-size:.82rem;opacity:.85">Este site não é um canal de urgência. Em situação de crise, ligue <strong>188</strong> (CVV, gratuito e 24h) ou procure o serviço de emergência mais próximo.</p>
-    </footer>
+    <div class="container">
+      <p class="footer-aviso">Este site não é um canal de urgência. Em situação de crise, ligue <strong>188</strong> (CVV, gratuito e 24h) ou procure o serviço de emergência mais próximo.</p>
+    </div>
+  </footer>
 
 
   <!-- Música ambiente (Play/Pause) -->
@@ -985,9 +1020,18 @@
       window.open(url, '_blank');
     });
 
+    // Fecha o menu do celular ao tocar em um item
+    document.querySelectorAll('.nav-links a').forEach((link) => {
+      link.addEventListener('click', () => {
+        document.querySelector('.nav-links').classList.remove('active');
+      });
+    });
+
     const bgMusic = document.getElementById('bgMusic');
     const musicBtn = document.getElementById('musicBtn');
     const musicLabel = document.getElementById('musicLabel');
+    // Só ativa a música se o player e o botão existirem na página
+    if (bgMusic && musicBtn) {
     bgMusic.volume = 0.22; // Volume suave (22%)
 
     musicBtn.addEventListener('click', () => {
@@ -1002,6 +1046,7 @@
         musicBtn.classList.remove('playing');
       }
     });
+    }
 
   </script>
 <a class="cta-mobile" href="https://wa.me/5581996460834?text=Ol%C3%A1%2C%20Kariny!%20Gostaria%20de%20informa%C3%A7%C3%B5es%20sobre%20a%20terapia%20on-line." target="_blank" rel="noopener">Agendar pelo WhatsApp</a>
@@ -1024,23 +1069,4 @@
     @media (prefers-reduced-motion:reduce){.logo-shine::after{animation:none}}
   </style>
 </body>
-</html>          <details>
-            <summary>Atende adolescentes? Precisa de responsável?</summary>
-            <p>Sim, atendo adolescentes. O processo envolve a participação e o consentimento dos responsáveis, conforme as diretrizes éticas da profissão, sempre preservando o espaço de escuta do adolescente.</p>
-          </details>
-
-          <details>
-            <summary>Posso remarcar ou cancelar uma sessão?</summary>
-            <p>Pode. Imprevistos acontecem: basta avisar com antecedência pelo WhatsApp e combinamos um novo horário, respeitando as regras combinadas no início do acompanhamento.</p>
-          </details>
-
-          <details>
-            <summary>Você emite recibo para reembolso do plano de saúde?</summary>
-            <p>Sim, emito recibo do atendimento. A possibilidade e as regras de reembolso dependem do seu plano; vale confirmar diretamente com a operadora.</p>
-          </details>
-
-          <details>
-            <summary>O atendimento é sigiloso?</summary>
-            <p>Sim. O sigilo profissional é um pilar da psicoterapia, conforme o Código de Ética do Psicólogo, com as exceções previstas em lei para situações de risco.</p>
-          </details>
-
+</html>
